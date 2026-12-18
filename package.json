@@ -1,0 +1,25 @@
+{
+  "name": "todo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "sass": "sass --watch scss:css --no-source-map",
+    "build": "sass scss:css --no-source-map"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SaFeMeanSaFe/todo-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SaFeMeanSaFe/todo-app/issues"
+  },
+  "homepage": "https://github.com/SaFeMeanSaFe/todo-app#readme",
+  "devDependencies": {
+    "sass": "^2.1.0"
+  }
+}
