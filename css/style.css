@@ -1,51 +1,51 @@
 .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 :root {
-  --color-bg: #f4f5f7;
-  --color-card: #ffffff;
-  --color-text: #222222;
-  --color-muted: #8a8f98;
-  --color-primary: #4a6cf7;
-  --color-primary-hover: #3955d6;
-  --color-danger: #e5484d;
-  --color-border: #dddddd;
-  --radius: 10px;
+    --color-bg: #f4f5f7;
+    --color-card: #ffffff;
+    --color-text: #222222;
+    --color-muted: #8a8f98;
+    --color-primary: #4a6cf7;
+    --color-primary-hover: #3955d6;
+    --color-danger: #e5484d;
+    --color-border: #dddddd;
+    --radius: 10px;
 }
 
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--color-text);
-  background-color: var(--color-bg);
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-bg);
 }
 
 button,
 input {
-  font: inherit;
+    font: inherit;
 }
 
 ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .app {
@@ -54,7 +54,7 @@ ul {
     padding: 24px;
     background-color: var(--color-card);
     border-radius: var(--radius);
-    box-shadow: 0 4px 20px rgba(0, 0 0, 0.06);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 .app__title {
@@ -125,7 +125,11 @@ ul {
 }
 
 .task__edit {
-    color: var(--color-primary)
+    color: var(--color-primary);
+}
+
+.task__delete {
+    color: var(--color-danger);
 }
 
 .task__edit:hover,
@@ -133,7 +137,7 @@ ul {
     background-color: #f0f1f4;
 }
 
-.task__checkbox:checked + .task__text {
+.task__checkbox:checked+.task__text {
     color: var(--color-muted);
     text-decoration: line-through;
 }
@@ -154,6 +158,6 @@ ul {
     }
 
     .task__text {
-        flex-basis: calc(100%-40px);
+        flex-basis: calc(100% - 40px);
     }
 }
