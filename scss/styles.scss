@@ -1,3 +1,16 @@
+// Отступы
+$space-sm: 8px;
+$space-md: 12px;
+$space-lg: 24px;
+
+// Цвета
+$color-line: #eeeeee;
+$color-hover: #f0f1f4;
+
+// Размеры
+$app-width: 600px;
+$bp-mobile: 480px;
+
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -64,8 +77,8 @@ ul {
 
 .form {
     display: flex;
-    gap: 8px;
-    margin-bottom: 24px;
+    gap: $space-sm;
+    margin-bottom: $space-lg;
 }
 
 .form__input {
@@ -98,9 +111,9 @@ ul {
 .task {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid #eeeeee;
+    gap: $space-md;
+    padding: $space-md 0;
+    border-bottom: 1px solid $color-line;
 }
 
 .task__checkbox {
