@@ -1,11 +1,10 @@
 // 1. Элементы
 const list = document.querySelector(".task-list");
+const form = document.querySelector("#task-form");
+const input = document.querySelector("#task-input");
 
 // 2. Состояние
-let tasks = [
-  { id: 1, text: "Купить хлеб", completed: false },
-  { id: 2, text: "Выучить JavaScript", completed: true },
-];
+let tasks = [];
 
 // 3. Функции
 function createTaskElement(task) {
@@ -42,6 +41,21 @@ function render() {
   list.replaceChildren();
   tasks.forEach((task) => list.append(createTaskElement(task)));
 }
+
+function addTask(text) {
+  const trimmed = text.trim();
+  if (trimmed === "") return;
+
+  tasks = [...tasks, { id: Date.now(), text: trimmed, completed: false }];
+  render();
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  addTask(input.value);
+  input.value = "";
+  input.focus();
+});
 
 // 4. Старт
 render();
