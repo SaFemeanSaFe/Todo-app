@@ -1,0 +1,180 @@
+// Отступы
+$space-sm: 8px;
+$space-md: 12px;
+$space-lg: 24px;
+
+// Цвета
+$color-line: #eeeeee;
+$color-hover: #f0f1f4;
+
+// Размеры
+$app-width: 600px;
+$bp-mobile: 480px;
+
+// Миксин для адаптива
+@mixin mobile {
+    @media (max-width: $bp-mobile) {
+        @content;
+    }
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+:root {
+    --color-bg: #f4f5f7;
+    --color-card: #ffffff;
+    --color-text: #222222;
+    --color-muted: #8a8f98;
+    --color-primary: #4a6cf7;
+    --color-primary-hover: #3955d6;
+    --color-danger: #e5484d;
+    --color-border: #dddddd;
+    --radius: 10px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.app {
+    max-width: $app-width;
+    margin: 40px auto;
+    padding: $space-lg;
+    background-color: var(--color-card);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+
+    &__title {
+        margin: 0 0 $space-lg;
+        font-size: 28px;
+    }
+
+    @include mobile {
+        margin: 0;
+        padding: 16px;
+        border-radius: 0;
+    }
+}
+
+.form {
+    display: flex;
+    gap: $space-sm;
+    margin-bottom: $space-lg;
+
+    @include mobile {
+        flex-direction: column;
+    }
+
+    &__input {
+        flex: 1;
+        padding: 10px 14px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+
+        &:focus {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 1px;
+            border-color: transparent;
+        }
+    }
+
+    &__button {
+        padding: 10px 20px;
+        color: #fff;
+        background-color: var(--color-primary);
+        border: none;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: var(--color-primary-hover);
+        }
+    }
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: $space-md;
+    padding: $space-md 0;
+    border-bottom: 1px solid $color-line;
+
+    @include mobile {
+        flex-wrap: wrap;
+    }
+
+    &__checkbox {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+
+        &:checked + .task__text {
+            color: var(--color-muted);
+            text-decoration: line-through;
+        }
+    }
+
+    &__text {
+        flex: 1;
+        cursor: pointer;
+        word-break: break-word;
+
+        @include mobile {
+            flex-basis: calc(100% - 40px);
+        }
+    }
+
+    &__edit,
+    &__delete {
+        padding: 6px 10px;
+        background: none;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: $color-hover;
+        }
+    }
+
+    &__edit {
+        color: var(--color-primary);
+    }
+
+    &__delete {
+        color: var(--color-danger);
+    }
+}
