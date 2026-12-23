@@ -70,6 +70,8 @@ list.addEventListener("click", (event) => {
   const deleteButton = event.target.closest(".task__delete");
   if (!deleteButton) return;
 
+  if (!confirm("Удалить задача?")) return;
+
   deleteTask(getTaskId(deleteButton));
 });
 
