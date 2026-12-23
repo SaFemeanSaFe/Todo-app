@@ -50,11 +50,30 @@ function addTask(text) {
   render();
 }
 
+function deleteTask(id) {
+  tasks = tasks.filter((task) => task.id !== id);
+  render();
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   addTask(input.value);
   input.value = "";
   input.focus();
+});
+
+function getTaskId(element) {
+  return Number(element.closest(".task").dataset.id);
+}
+
+//Обработчик
+list.addEventListener("click", (event) => {
+  const deleteButton = event.target.closest(".task__delete");
+  if (!deleteButton) return;
+
+  if (!confirm("Удалить задачу?")) return;
+
+  deleteTask(getTaskId(deleteButton));
 });
 
 // 4. Старт
