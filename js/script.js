@@ -83,5 +83,11 @@ list.addEventListener("click", (event) => {
   deleteTask(getTaskId(deleteButton));
 });
 
+list.addEventListener("change", (event) => {
+  if (!event.target.matches(".task__checkbox")) return;
+
+  toggleTask(getTaskId(event.target));
+});
+
 // 4. Старт
 render();
