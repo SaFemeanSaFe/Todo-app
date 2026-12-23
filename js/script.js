@@ -7,7 +7,7 @@ const input = document.querySelector("#task-input");
 const STORAGE_KEY = "tasks";
 
 // 2. Состояние
-let tasks = [];
+let tasks = loadTasks();
 
 // 3. Функции
 function createTaskElement(task) {
