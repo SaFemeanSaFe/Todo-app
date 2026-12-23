@@ -38,6 +38,14 @@ function getTaskId(element) {
   return Number(element.closest(".task").dataset.id);
 }
 
+function createTextElement(task) {
+  const label = document.createElement("label");
+  label.className = "task__text";
+  label.htmlFor = `task-${task.id}`;
+  label.textContent = task.text;
+  return label;
+}
+
 function createTaskElement(task) {
   const li = document.createElement("li");
   li.className = "task";
@@ -57,10 +65,7 @@ function createTaskElement(task) {
     text.value = task.text;
     text.setAttribute("aria-label", "Редактирование задачи");
   } else {
-    text = document.createElement("label");
-    text.className = "task__text";
-    text.htmlFor = checkbox.id;
-    text.textContent = task.text;
+    text = createTextElement(task);
   }
 
   const editButton = document.createElement("button");
@@ -145,19 +150,21 @@ function cancelEdit() {
   render();
 }
 
-function saveEdit(id, newText) {
+function saveEdit(id, editInput) {
   if (editingId !== id) return;
   editingId = null;
 
-  const trimmed = newText.trim();
-  if (trimmed === "") {
-    render();
-    return;
+  const trimmed = editInput.value.trim();
+  if (trimmed !== "") {
+    tasks = tasks.map((task) =>
+      task.id === id ? { ...task, text: trimmed } : task
+    );
+    saveTasks();
   }
 
-  updateTasks(
-    tasks.map((task) => (task.id === id ? { ...task, text: trimmed } : task))
-  );
+  // Меняем только поле на текст: полный render() удалил бы кнопку,
+  // по которой сейчас кликают, и первый клик пропал бы
+  editInput.replaceWith(createTextElement(tasks.find((task) => task.id === id)));
 }
 
 // 4. Обработчики
@@ -194,7 +201,7 @@ list.addEventListener("keydown", (event) => {
   if (!event.target.matches(".task__edit-input")) return;
 
   if (event.key === "Enter") {
-    saveEdit(getTaskId(event.target), event.target.value);
+    saveEdit(getTaskId(event.target), event.target);
   }
   if (event.key === "Escape") {
     cancelEdit();
@@ -204,7 +211,7 @@ list.addEventListener("keydown", (event) => {
 list.addEventListener("focusout", (event) => {
   if (!event.target.matches(".task__edit-input")) return;
 
-  saveEdit(getTaskId(event.target), event.target.value);
+  saveEdit(getTaskId(event.target), event.target);
 });
 
 filters.addEventListener("click", (event) => {
