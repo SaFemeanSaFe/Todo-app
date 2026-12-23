@@ -55,6 +55,13 @@ function deleteTask(id) {
   render();
 }
 
+function toggleTask(id) {
+  tasks = tasks.map((task) =>
+    task.id === id ? { ...task, completed: !task.completed } : task
+  );
+  render();
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   addTask(input.value);
@@ -74,6 +81,12 @@ list.addEventListener("click", (event) => {
   if (!confirm("Удалить задачу?")) return;
 
   deleteTask(getTaskId(deleteButton));
+});
+
+list.addEventListener("change", (event) => {
+  if (!event.target.matches(".task__checkbox")) return;
+
+  toggleTask(getTaskId(event.target));
 });
 
 // 4. Старт
