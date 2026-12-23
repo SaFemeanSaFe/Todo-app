@@ -133,6 +133,21 @@ ul {
     flex-basis: calc(100% - 40px);
   }
 }
+.task__edit-input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+.task__edit-input:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+@media (max-width: 480px) {
+  .task__edit-input {
+    flex-basis: calc(100% - 40px);
+  }
+}
 .task__edit, .task__delete {
   padding: 6px 10px;
   background: none;
