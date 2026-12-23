@@ -56,7 +56,6 @@ ul {
   border-radius: var(--radius);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
-
 .app__title {
   margin: 0 0 24px;
   font-size: 28px;
@@ -67,30 +66,26 @@ ul {
   gap: 8px;
   margin-bottom: 24px;
 }
-
 .form__input {
   flex: 1;
   padding: 10px 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
 }
-
 .form__input:focus {
   outline: 2px solid var(--color-primary);
   outline-offset: 1px;
   border-color: transparent;
 }
-
 .form__button {
   padding: 10px 20px;
-  color: #FFF;
+  color: #fff;
   background-color: var(--color-primary);
   border: none;
   border-radius: var(--radius);
   cursor: pointer;
   transition: background-color 0.2s;
 }
-
 .form__button:hover {
   background-color: var(--color-primary-hover);
 }
@@ -102,44 +97,35 @@ ul {
   padding: 12px 0;
   border-bottom: 1px solid #eeeeee;
 }
-
 .task__checkbox {
   width: 20px;
   height: 20px;
   cursor: pointer;
 }
-
+.task__checkbox:checked + .task__text {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
 .task__text {
   flex: 1;
   cursor: pointer;
   word-break: break-word;
 }
-
-.task__edit,
-.task__delete {
+.task__edit, .task__delete {
   padding: 6px 10px;
   background: none;
   border: none;
   border-radius: 6px;
   cursor: pointer;
 }
-
+.task__edit:hover, .task__delete:hover {
+  background-color: #f0f1f4;
+}
 .task__edit {
   color: var(--color-primary);
 }
-
 .task__delete {
   color: var(--color-danger);
-}
-
-.task__edit:hover,
-.task__delete:hover {
-  background-color: #f0f1f4;
-}
-
-.task__checkbox:checked + .task__text {
-  color: var(--color-muted);
-  text-decoration: line-through;
 }
 
 @media (max-width: 480px) {
