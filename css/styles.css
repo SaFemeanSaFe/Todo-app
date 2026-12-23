@@ -60,11 +60,23 @@ ul {
   margin: 0 0 24px;
   font-size: 28px;
 }
+@media (max-width: 480px) {
+  .app {
+    margin: 0;
+    padding: 16px;
+    border-radius: 0;
+  }
+}
 
 .form {
   display: flex;
   gap: 8px;
   margin-bottom: 24px;
+}
+@media (max-width: 480px) {
+  .form {
+    flex-direction: column;
+  }
 }
 .form__input {
   flex: 1;
@@ -97,6 +109,11 @@ ul {
   padding: 12px 0;
   border-bottom: 1px solid #eeeeee;
 }
+@media (max-width: 480px) {
+  .task {
+    flex-wrap: wrap;
+  }
+}
 .task__checkbox {
   width: 20px;
   height: 20px;
@@ -110,6 +127,11 @@ ul {
   flex: 1;
   cursor: pointer;
   word-break: break-word;
+}
+@media (max-width: 480px) {
+  .task__text {
+    flex-basis: calc(100% - 40px);
+  }
 }
 .task__edit, .task__delete {
   padding: 6px 10px;
@@ -126,21 +148,4 @@ ul {
 }
 .task__delete {
   color: var(--color-danger);
-}
-
-@media (max-width: 480px) {
-  .app {
-    margin: 0;
-    padding: 16px;
-    border-radius: 0;
-  }
-  .form {
-    flex-direction: column;
-  }
-  .task {
-    flex-wrap: wrap;
-  }
-  .task__text {
-    flex-basis: calc(100% - 40px);
-  }
 }

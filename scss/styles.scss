@@ -11,6 +11,13 @@ $color-hover: #f0f1f4;
 $app-width: 600px;
 $bp-mobile: 480px;
 
+// Миксин для адаптива
+@mixin mobile {
+    @media (max-width: $bp-mobile) {
+        @content;
+    }
+}
+
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -73,12 +80,22 @@ ul {
         margin: 0 0 $space-lg;
         font-size: 28px;
     }
+
+    @include mobile {
+        margin: 0;
+        padding: 16px;
+        border-radius: 0;
+    }
 }
 
 .form {
     display: flex;
     gap: $space-sm;
     margin-bottom: $space-lg;
+
+    @include mobile {
+        flex-direction: column;
+    }
 
     &__input {
         flex: 1;
@@ -115,6 +132,10 @@ ul {
     padding: $space-md 0;
     border-bottom: 1px solid $color-line;
 
+    @include mobile {
+        flex-wrap: wrap;
+    }
+
     &__checkbox {
         width: 20px;
         height: 20px;
@@ -130,6 +151,10 @@ ul {
         flex: 1;
         cursor: pointer;
         word-break: break-word;
+
+        @include mobile {
+            flex-basis: calc(100% - 40px);
+        }
     }
 
     &__edit,
@@ -151,25 +176,5 @@ ul {
 
     &__delete {
         color: var(--color-danger);
-    }
-}
-
-@media (max-width: $bp-mobile) {
-    .app {
-        margin: 0;
-        padding: 16px;
-        border-radius: 0;
-    }
-
-    .form {
-        flex-direction: column;
-    }
-
-    .task {
-        flex-wrap: wrap;
-    }
-
-    .task__text {
-        flex-basis: calc(100% - 40px);
     }
 }
