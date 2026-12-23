@@ -157,6 +157,22 @@ ul {
         }
     }
 
+   &__edit-input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius);
+
+    &:focus {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 1px;
+    }
+
+    @include mobile {
+        flex-basis: calc(100% - 40px);
+    }
+}
+   
     &__edit,
     &__delete {
         padding: 6px 10px;
