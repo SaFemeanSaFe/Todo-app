@@ -204,6 +204,25 @@ ul {
     margin-top: $space-lg;
     color: var(--color-muted);
     font-size: 14px;
+
+    &__clear {
+        padding: 4px 10px;
+        color: var(--color-danger);
+        background: none;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: $color-hover;
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: default;
+            background: none;
+        }
+    }
 }
 
 .filters {

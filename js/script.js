@@ -4,6 +4,7 @@ const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
 const counter = document.querySelector("#counter");
 const filters = document.querySelector(".filters");
+const clearButton = document.querySelector(".footer__clear");
 
 // Константы
 const STORAGE_KEY = "tasks";
@@ -105,6 +106,7 @@ function render() {
 function updateCounter() {
   const left = tasks.filter((task) => !task.completed).length;
   counter.textContent = `Осталось: ${left}`;
+  clearButton.disabled = left === tasks.length;
 }
 
 function addTask(text) {
@@ -127,6 +129,10 @@ function toggleTask(id) {
       task.id === id ? { ...task, completed: !task.completed } : task
     )
   );
+}
+
+function clearCompleted() {
+  updateTasks(tasks.filter((task) => !task.completed));
 }
 
 function startEdit(id) {
@@ -201,6 +207,10 @@ list.addEventListener("focusout", (event) => {
 filters.addEventListener("click", (event) => {
   const button = event.target.closest(".filters__button");
   if (button) setFilter(button.dataset.filter);
+});
+
+clearButton.addEventListener("click", () => {
+  if (confirm("Удалить все выполненные задачи?")) clearCompleted();
 });
 
 // 5. Старт

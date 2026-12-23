@@ -175,6 +175,22 @@ ul {
   color: var(--color-muted);
   font-size: 14px;
 }
+.footer__clear {
+  padding: 4px 10px;
+  color: var(--color-danger);
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.footer__clear:hover {
+  background-color: #f0f1f4;
+}
+.footer__clear:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: none;
+}
 
 .filters {
   display: flex;
