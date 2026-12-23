@@ -50,6 +50,11 @@ function addTask(text) {
   render();
 }
 
+function deleteTask(id) {
+  tasks = tasks.filter((task) => task.id !== id);
+  render();
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   addTask(input.value);
@@ -65,7 +70,7 @@ list.addEventListener("click", (event) => {
   const deleteButton = event.target.closest(".task__delete");
   if (!deleteButton) return;
 
-  console.log("Удалить задачу с id:", getTaskId(deleteButton));
+  deleteTask(getTaskId(deleteButton));
 });
 
 // 4. Старт
