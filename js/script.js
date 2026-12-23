@@ -3,8 +3,11 @@ const list = document.querySelector(".task-list");
 const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
 
+// Константы
+const STORAGE_KEY = "tasks";
+
 // 2. Состояние
-let tasks = [];
+let tasks = loadTasks();
 
 // 3. Функции
 function createTaskElement(task) {
@@ -73,6 +76,19 @@ function getTaskId(element) {
   return Number(element.closest(".task").dataset.id);
 }
 
+function saveTasks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function loadTasks() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 //Обработчик
 list.addEventListener("click", (event) => {
   const deleteButton = event.target.closest(".task__delete");
@@ -88,6 +104,32 @@ list.addEventListener("change", (event) => {
 
   toggleTask(getTaskId(event.target));
 });
+
+function addTask(text) {
+  const trimmed = text.trim();
+  if (trimmed === "") return;
+
+  updateTasks([...tasks, { id: Date.now(), text: trimmed, completed: false }]);
+
+}
+
+function deleteTask(id) {
+    updateTasks(tasks.filter((task) => task.id !== id));
+}
+
+function toggleTask(id) {
+    updateTasks(
+         tasks.map((task) =>
+            task.id === id ? { ...task, completed: !task.completed } : task 
+        )
+    );    
+}
+
+function updateTasks(newTasks) {
+  tasks = newTasks;
+  saveTasks();
+  render();
+}
 
 // 4. Старт
 render();
