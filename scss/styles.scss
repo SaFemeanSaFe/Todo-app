@@ -62,16 +62,16 @@ ul {
 }
 
 .app {
-    max-width: 600px;
+    max-width: $app-width;
     margin: 40px auto;
-    padding: 24px;
+    padding: $space-lg;
     background-color: var(--color-card);
     border-radius: var(--radius);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 .app__title {
-    margin: 0 0 24px;
+    margin: 0 0 $space-lg;
     font-size: 28px;
 }
 
@@ -147,7 +147,7 @@ ul {
 
 .task__edit:hover,
 .task__delete:hover {
-    background-color: #f0f1f4;
+    background-color: $color-hover;
 }
 
 .task__checkbox:checked+.task__text {
@@ -155,7 +155,7 @@ ul {
     text-decoration: line-through;
 }
 
-@media (max-width: 480px) {
+@media (max-width: $bp-mobile) {
     .app {
         margin: 0;
         padding: 16px;
