@@ -8,8 +8,32 @@ const STORAGE_KEY = "tasks";
 
 // 2. Состояние
 let tasks = loadTasks();
+let editingId = null;
 
 // 3. Функции
+function saveTasks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function loadTasks() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function updateTasks(newTasks) {
+  tasks = newTasks;
+  saveTasks();
+  render();
+}
+
+function getTaskId(element) {
+  return Number(element.closest(".task").dataset.id);
+}
+
 function createTaskElement(task) {
   const li = document.createElement("li");
   li.className = "task";
@@ -21,10 +45,19 @@ function createTaskElement(task) {
   checkbox.id = `task-${task.id}`;
   checkbox.checked = task.completed;
 
-  const text = document.createElement("label");
-  text.className = "task__text";
-  text.htmlFor = checkbox.id;
-  text.textContent = task.text;
+  let text;
+  if (task.id === editingId) {
+    text = document.createElement("input");
+    text.type = "text";
+    text.className = "task__edit-input";
+    text.value = task.text;
+    text.setAttribute("aria-label", "Редактирование задачи");
+  } else {
+    text = document.createElement("label");
+    text.className = "task__text";
+    text.htmlFor = checkbox.id;
+    text.textContent = task.text;
+  }
 
   const editButton = document.createElement("button");
   editButton.type = "button";
@@ -43,28 +76,59 @@ function createTaskElement(task) {
 function render() {
   list.replaceChildren();
   tasks.forEach((task) => list.append(createTaskElement(task)));
+
+  const editInput = list.querySelector(".task__edit-input");
+  if (editInput) {
+    editInput.focus();
+    editInput.select();
+  }
 }
 
 function addTask(text) {
   const trimmed = text.trim();
   if (trimmed === "") return;
 
-  tasks = [...tasks, { id: Date.now(), text: trimmed, completed: false }];
-  render();
+  updateTasks([...tasks, { id: Date.now(), text: trimmed, completed: false }]);
 }
 
 function deleteTask(id) {
-  tasks = tasks.filter((task) => task.id !== id);
-  render();
+  updateTasks(tasks.filter((task) => task.id !== id));
 }
 
 function toggleTask(id) {
-  tasks = tasks.map((task) =>
-    task.id === id ? { ...task, completed: !task.completed } : task
+  updateTasks(
+    tasks.map((task) =>
+      task.id === id ? { ...task, completed: !task.completed } : task
+    )
   );
+}
+
+function startEdit(id) {
+  editingId = id;
   render();
 }
 
+function cancelEdit() {
+  editingId = null;
+  render();
+}
+
+function saveEdit(id, newText) {
+  if (editingId !== id) return;
+  editingId = null;
+
+  const trimmed = newText.trim();
+  if (trimmed === "") {
+    render();
+    return;
+  }
+
+  updateTasks(
+    tasks.map((task) => (task.id === id ? { ...task, text: trimmed } : task))
+  );
+}
+
+// 4. Обработчики
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   addTask(input.value);
@@ -72,31 +136,17 @@ form.addEventListener("submit", (event) => {
   input.focus();
 });
 
-function getTaskId(element) {
-  return Number(element.closest(".task").dataset.id);
-}
-
-function saveTasks() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-}
-
-function loadTasks() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-//Обработчик
 list.addEventListener("click", (event) => {
   const deleteButton = event.target.closest(".task__delete");
-  if (!deleteButton) return;
+  if (deleteButton) {
+    deleteTask(getTaskId(deleteButton));
+    return;
+  }
 
-  if (!confirm("Удалить задачу?")) return;
-
-  deleteTask(getTaskId(deleteButton));
+  const editButton = event.target.closest(".task__edit");
+  if (editButton) {
+    startEdit(getTaskId(editButton));
+  }
 });
 
 list.addEventListener("change", (event) => {
@@ -105,31 +155,22 @@ list.addEventListener("change", (event) => {
   toggleTask(getTaskId(event.target));
 });
 
-function addTask(text) {
-  const trimmed = text.trim();
-  if (trimmed === "") return;
+list.addEventListener("keydown", (event) => {
+  if (!event.target.matches(".task__edit-input")) return;
 
-  updateTasks([...tasks, { id: Date.now(), text: trimmed, completed: false }]);
+  if (event.key === "Enter") {
+    saveEdit(getTaskId(event.target), event.target.value);
+  }
+  if (event.key === "Escape") {
+    cancelEdit();
+  }
+});
 
-}
+list.addEventListener("focusout", (event) => {
+  if (!event.target.matches(".task__edit-input")) return;
 
-function deleteTask(id) {
-    updateTasks(tasks.filter((task) => task.id !== id));
-}
+  saveEdit(getTaskId(event.target), event.target.value);
+});
 
-function toggleTask(id) {
-    updateTasks(
-         tasks.map((task) =>
-            task.id === id ? { ...task, completed: !task.completed } : task 
-        )
-    );    
-}
-
-function updateTasks(newTasks) {
-  tasks = newTasks;
-  saveTasks();
-  render();
-}
-
-// 4. Старт
+// 5. Старт
 render();
