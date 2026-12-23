@@ -55,6 +55,13 @@ function deleteTask(id) {
   render();
 }
 
+function toggleTask(id) {
+  tasks = tasks.map((task) =>
+    task.id === id ? { ...task, completed: !task.completed } : task
+  );
+  render();
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   addTask(input.value);
