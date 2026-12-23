@@ -184,7 +184,10 @@ list.addEventListener("click", (event) => {
 list.addEventListener("change", (event) => {
   if (!event.target.matches(".task__checkbox")) return;
 
-  toggleTask(getTaskId(event.target));
+  const id = getTaskId(event.target);
+  toggleTask(id);
+  // render() пересоздаёт список, возвращаем фокус для работы с клавиатуры
+  list.querySelector(`#task-${id}`)?.focus();
 });
 
 list.addEventListener("keydown", (event) => {
