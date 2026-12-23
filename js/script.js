@@ -3,6 +3,9 @@ const list = document.querySelector(".task-list");
 const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
 
+// Константы
+const STORAGE_KEY = "tasks";
+
 // 2. Состояние
 let tasks = [];
 
@@ -71,6 +74,19 @@ form.addEventListener("submit", (event) => {
 
 function getTaskId(element) {
   return Number(element.closest(".task").dataset.id);
+}
+
+function saveTasks() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
+
+function loadTasks() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
 }
 
 //Обработчик
