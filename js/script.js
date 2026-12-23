@@ -57,5 +57,16 @@ form.addEventListener("submit", (event) => {
   input.focus();
 });
 
+function getTaskId(element) {
+  return Number(element.closest(".task").dataset.id);
+}
+
+list.addEventListener("click", (event) => {
+  const deleteButton = event.target.closest(".task__delete");
+  if (!deleteButton) return;
+
+  console.log("Удалить задачу с id:", getTaskId(deleteButton));
+});
+
 // 4. Старт
 render();
