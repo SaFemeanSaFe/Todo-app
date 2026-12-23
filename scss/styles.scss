@@ -205,3 +205,26 @@ ul {
     color: var(--color-muted);
     font-size: 14px;
 }
+
+.filters {
+    display: flex;
+    gap: 4px;
+
+    &__button {
+        padding: 4px 10px;
+        color: inherit;
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: $color-hover;
+        }
+
+        &[aria-pressed="true"] {
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+    }
+}
