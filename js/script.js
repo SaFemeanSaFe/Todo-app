@@ -105,5 +105,28 @@ list.addEventListener("change", (event) => {
   toggleTask(getTaskId(event.target));
 });
 
+function addTask(text) {
+  const trimmed = text.trim();
+  if (trimmed === "") return;
+
+  tasks = [...tasks, { id: Date.now(), text: trimmed, completed: false }];
+  saveTasks();
+  render();
+}
+
+function deleteTask(id) {
+  tasks = tasks.filter((task) => task.id !== id);
+  saveTasks();
+  render();
+}
+
+function toggleTask(id) {
+  tasks = tasks.map((task) =>
+    task.id === id ? { ...task, completed: !task.completed } : task
+  );
+  saveTasks();
+  render();
+}
+
 // 4. Старт
 render();
