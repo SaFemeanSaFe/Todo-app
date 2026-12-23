@@ -109,21 +109,24 @@ function addTask(text) {
   const trimmed = text.trim();
   if (trimmed === "") return;
 
-  tasks = [...tasks, { id: Date.now(), text: trimmed, completed: false }];
-  saveTasks();
-  render();
+  updateTasks([...tasks, { id: Date.now(), text: trimmed, completed: false }]);
+
 }
 
 function deleteTask(id) {
-  tasks = tasks.filter((task) => task.id !== id);
-  saveTasks();
-  render();
+    updateTasks(tasks.filter((task) => task.id !== id));
 }
 
 function toggleTask(id) {
-  tasks = tasks.map((task) =>
-    task.id === id ? { ...task, completed: !task.completed } : task
-  );
+    updateTasks(
+         tasks.map((task) =>
+            task.id === id ? { ...task, completed: !task.completed } : task 
+        )
+    );    
+}
+
+function updateTasks(newTasks) {
+  tasks = newTasks;
   saveTasks();
   render();
 }
