@@ -2,6 +2,7 @@
 const list = document.querySelector(".task-list");
 const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
+const counter = document.querySelector("#counter");
 
 // Константы
 const STORAGE_KEY = "tasks";
@@ -76,12 +77,18 @@ function createTaskElement(task) {
 function render() {
   list.replaceChildren();
   tasks.forEach((task) => list.append(createTaskElement(task)));
+  updateCounter();
 
   const editInput = list.querySelector(".task__edit-input");
   if (editInput) {
     editInput.focus();
     editInput.select();
   }
+}
+
+function updateCounter() {
+  const left = tasks.filter((task) => !task.completed).length;
+  counter.textContent = `Осталось: ${left}`;
 }
 
 function addTask(text) {
