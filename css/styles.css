@@ -175,3 +175,23 @@ ul {
   color: var(--color-muted);
   font-size: 14px;
 }
+
+.filters {
+  display: flex;
+  gap: 4px;
+}
+.filters__button {
+  padding: 4px 10px;
+  color: inherit;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.filters__button:hover {
+  background-color: #f0f1f4;
+}
+.filters__button[aria-pressed=true] {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
