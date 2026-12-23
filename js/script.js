@@ -3,6 +3,7 @@ const list = document.querySelector(".task-list");
 const form = document.querySelector("#task-form");
 const input = document.querySelector("#task-input");
 const counter = document.querySelector("#counter");
+const filters = document.querySelector(".filters");
 
 // Константы
 const STORAGE_KEY = "tasks";
@@ -10,6 +11,7 @@ const STORAGE_KEY = "tasks";
 // 2. Состояние
 let tasks = loadTasks();
 let editingId = null;
+let filter = "all";
 
 // 3. Функции
 function saveTasks() {
@@ -74,9 +76,23 @@ function createTaskElement(task) {
   return li;
 }
 
+function getVisibleTasks() {
+  if (filter === "active") return tasks.filter((task) => !task.completed);
+  if (filter === "completed") return tasks.filter((task) => task.completed);
+  return tasks;
+}
+
+function setFilter(newFilter) {
+  filter = newFilter;
+  filters.querySelectorAll(".filters__button").forEach((button) => {
+    button.setAttribute("aria-pressed", button.dataset.filter === filter);
+  });
+  render();
+}
+
 function render() {
   list.replaceChildren();
-  tasks.forEach((task) => list.append(createTaskElement(task)));
+  getVisibleTasks().forEach((task) => list.append(createTaskElement(task)));
   updateCounter();
 
   const editInput = list.querySelector(".task__edit-input");
@@ -94,6 +110,9 @@ function updateCounter() {
 function addTask(text) {
   const trimmed = text.trim();
   if (trimmed === "") return;
+
+  // иначе новая задача не будет видна
+  if (filter === "completed") setFilter("all");
 
   updateTasks([...tasks, { id: Date.now(), text: trimmed, completed: false }]);
 }
@@ -177,6 +196,11 @@ list.addEventListener("focusout", (event) => {
   if (!event.target.matches(".task__edit-input")) return;
 
   saveEdit(getTaskId(event.target), event.target.value);
+});
+
+filters.addEventListener("click", (event) => {
+  const button = event.target.closest(".filters__button");
+  if (button) setFilter(button.dataset.filter);
 });
 
 // 5. Старт
