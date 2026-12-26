@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "sass": "sass --watch scss:css --no-source-map",
-    "build": "sass scss:css --no-source-map"
+    "sass": "sass --watch src/scss:src/css --no-source-map",
+    "build": "sass src/scss:src/css --no-source-map"
   },
   "repository": {
     "type": "git",
